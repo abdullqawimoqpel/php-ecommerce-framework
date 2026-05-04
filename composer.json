@@ -1,0 +1,17 @@
+{
+    "name": "abdullqawi/php-ecommerce-framework",
+    "description": "A production-grade, mini Laravel-like PHP backend framework for ecommerce systems",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0",
+        "psr/container": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Core\\": "core/",
+            "Layers\\": "layers/"
+        }
+    },
+    "minimum-stability": "stable"
+}
