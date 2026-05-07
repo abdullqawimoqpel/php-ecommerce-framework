@@ -1,0 +1,9 @@
+/vendor/
+/storage/cache/
+/storage/logs/
+/storage/database.sqlite
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/

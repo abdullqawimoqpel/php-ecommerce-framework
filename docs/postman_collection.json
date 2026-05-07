@@ -1,0 +1,263 @@
+{
+    "info": {
+        "name": "PHP Ecommerce Framework API",
+        "description": "Complete API collection for the PHP Ecommerce Backend Framework",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost",
+            "type": "string"
+        },
+        {
+            "key": "csrf_token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/auth/register",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"securepass123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/auth/login",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"securepass123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/auth/profile"
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/auth/logout",
+                        "header": [
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Products",
+            "item": [
+                {
+                    "name": "List Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/products?page=1&per_page=15"
+                    }
+                },
+                {
+                    "name": "Get Product",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/products/1"
+                    }
+                },
+                {
+                    "name": "Search Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/products?search=laptop&category=electronics"
+                    }
+                },
+                {
+                    "name": "Create Product (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/admin/products",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Gaming Laptop\",\n    \"description\": \"High-performance gaming laptop\",\n    \"price\": 1299.99,\n    \"stock\": 50,\n    \"category_id\": 1\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Product (Admin)",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/api/admin/products/1",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"price\": 1199.99,\n    \"stock\": 45\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Product (Admin)",
+                    "request": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/api/admin/products/1",
+                        "header": [
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Cart",
+            "item": [
+                {
+                    "name": "View Cart",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/cart"
+                    }
+                },
+                {
+                    "name": "Add to Cart",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/cart/add",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"product_id\": 1,\n    \"quantity\": 2\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Cart Item",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/api/cart/update",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"product_id\": 1,\n    \"quantity\": 3\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Remove from Cart",
+                    "request": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/api/cart/remove",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"product_id\": 1\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Clear Cart",
+                    "request": {
+                        "method": "DELETE",
+                        "url": "{{base_url}}/api/cart/clear",
+                        "header": [
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Orders",
+            "item": [
+                {
+                    "name": "List Orders",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/orders?page=1&per_page=15"
+                    }
+                },
+                {
+                    "name": "Get Order",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/api/orders/1"
+                    }
+                },
+                {
+                    "name": "Create Order",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/orders",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"shipping_address\": \"123 Main St, City, Country\",\n    \"payment_method\": \"credit_card\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Order",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{base_url}}/api/orders/1/cancel",
+                        "header": [
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ]
+                    }
+                },
+                {
+                    "name": "Update Order Status (Admin)",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{base_url}}/api/admin/orders/1/status",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "X-CSRF-TOKEN", "value": "{{csrf_token}}"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"shipped\"\n}"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
